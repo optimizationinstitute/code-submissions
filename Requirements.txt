@@ -1,0 +1,3 @@
+# Core CLI runs on Python >=3.10 standard library with zero external runtime dependencies.
+# Development & verification testing dependencies:
+pytest>=8.0.0
