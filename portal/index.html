@@ -157,22 +157,28 @@
       color: var(--muted);
     }
   </style>
-</head>
-<body>
-  <header>
-    <div class="container">
-      <h1>GIO Verified Optimization Portal</h1>
-      <p>Curated certification and benchmarking portal for verified open-source optimization software, reproducible datasets, and peer-reviewed research.</p>
-    </div>
-  </header>
+  </head>
+  <body>
+    <header>
+      <div class="container">
+        <h1>GIO Verified Optimization Portal</h1>
+        <p>Curated certification and benchmarking portal for verified open-source optimization software, reproducible datasets, and peer-reviewed research.</p>
+      </div>
+    </header>
 
-  <main class="container">
-    <div class="training-banner">
-      <p><strong>Deploying open-source optimization in production?</strong> Book a hands-on practitioner workshop or custom team training around any verified tool below.</p>
-      <a class="btn btn-training" href="mailto:optimization-institute@https://gmail.com">Request Team Training</a>
-    </div>
+    <main class="container">
+      <!-- PLACE THE TRAINING BANNER RIGHT HERE -->
+      <div class="training-banner">
+        <p><strong>Deploying open-source optimization in production?</strong> Book a hands-on practitioner workshop or custom team training around any verified tool below.</p>
+        <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+          <a class="btn btn-training" href="mailto:optimization-institute@https://gmail.com">Request Team Training</a>
+          <a class="btn" href="./teach.html">Authors: Teach a Workshop</a>
+        </div>
+      </div>
 
-    <div class="controls">
+      <div class="controls">
+        <!-- search input and domain filter go right below -->
+
       <input type="text" id="searchInput" placeholder="Search by title, author, keyword, or GIO ID..." />
       <select id="domainFilter">
         <option value="">All Domains</option>
