@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Teach a GIO Practitioner Workshop | Global Institute for Optimization</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --primary: #1e40af;
+      --green: #15803d;
+      --green-bg: #dcfce7;
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      margin: 0;
+      padding: 0;
+      line-height: 1.5;
+    }
+    header {
+      background: #0f172a;
+      color: #ffffff;
+      padding: 2rem 1.5rem;
+      border-bottom: 4px solid #2563eb;
+    }
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+    header h1 {
+      margin: 0 0 0.4rem 0;
+      font-size: 1.7rem;
+    }
+    header p {
+      margin: 0;
+      color: #cbd5e1;
+      font-size: 0.96rem;
+    }
+    .nav-back {
+      display: inline-block;
+      margin-top: 1.25rem;
+      font-size: 0.88rem;
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .nav-back:hover { text-decoration: underline; }
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 0.9rem;
+      margin: 1.25rem 0;
+    }
+    .info-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1rem;
+      font-size: 0.88rem;
+    }
+    .info-box strong {
+      display: block;
+      color: var(--primary);
+      margin-bottom: 0.25rem;
+      font-size: 0.95rem;
+    }
+    .form-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.5rem;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.04);
+      margin-bottom: 2rem;
+    }
+    .form-group {
+      margin-bottom: 1.1rem;
+    }
+    label {
+      display: block;
+      font-weight: 600;
+      font-size: 0.9rem;
+      margin-bottom: 0.35rem;
+    }
+    .hint {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 0.2rem;
+    }
+    input, select, textarea {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 0.65rem 0.85rem;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-size: 0.94rem;
+      font-family: inherit;
+      background: #fff;
+    }
+    textarea { min-height: 95px; resize: vertical; }
+    .row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+    @media (max-width: 600px) {
+      .row { grid-template-columns: 1fr; }
+    }
+    .actions {
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      margin-top: 1.25rem;
+    }
+    .btn {
+      padding: 0.65rem 1.1rem;
+      font-size: 0.92rem;
+      font-weight: 600;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      cursor: pointer;
+      background: #f1f5f9;
+      color: var(--text);
+    }
+    .btn:hover { background: #e2e8f0; }
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    .btn-primary:hover { background: #1d4ed8; }
+    footer {
+      text-align: center;
+      padding: 1.5rem 1rem 2.5rem;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <h1>Teach a Paid GIO Practitioner Workshop</h1>
+      <p>Partner with the Global Institute for Optimization to lead live, hands-on industry training around your verified open-source optimization tool.</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <a class="nav-back" href="./index.html">&larr; Back to GIO Verified Optimization Portal</a>
+
+    <div class="info-grid">
+      <div class="info-box">
+        <strong>1. Zero Admin Overhead</strong>
+        GIO lists your cohort, handles corporate registration &amp; Stripe billing, and issues completion certificates.
+      </div>
+      <div class="info-box">
+        <strong>2. Risk-Free Minimums</strong>
+        Pick dates 6&ndash;8 weeks out. Workshops confirm once 5+ seats sell&mdash;no prep wasted on empty rooms.
+      </div>
+      <div class="info-box">
+        <strong>3. Instructor Revenue Share</strong>
+        Earn a 35% instructor share (paid via 1099) while keeping your codebase 100% open-source.
+      </div>
+    </div>
+
+    <div class="form-card">
+      <form id="workshopForm">
+        <div class="row">
+          <div class="form-group">
+            <label for="authorName">Full Name &amp; Title *</label>
+            <input type="text" id="authorName" placeholder="e.g., Dr. Jane Doe, Research Scientist" required />
+          </div>
+          <div class="form-group">
+            <label for="authorEmail">Email Address *</label>
+            <input type="email" id="authorEmail" placeholder="you@institution-or-company.org" required />
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="form-group">
+            <label for="repoUrl">Verified GitHub Repository URL *</label>
+            <input type="url" id="repoUrl" placeholder="https://github.com" required />
+          </div>
+          <div class="form-group">
+            <label for="gioId">GIO Portal ID (if already verified)</label>
+            <input type="text" id="gioId" placeholder="e.g., GIO-2026-002 (or Pending)" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="workshopTitle">Proposed Workshop Title *</label>
+          <input type="text" id="workshopTitle" placeholder="e.g., Applied Vehicle Routing &amp; Scheduling with Open-Source Python Solvers" required />
+        </div>
+
+        <div class="row">
+          <div class="form-group">
+            <label for="preferredDates">Preferred Teaching Dates (6&ndash;8 Weeks Out) *</label>
+            <input type="text" id="preferredDates" placeholder="e.g., Feb 18 &amp; Feb 20, 2027 (or flexible Thursdays)" required />
+          </div>
+          <div class="form-group">
+            <label for="format">Format &amp; Duration *</label>
+            <select id="format">
+              <option value="Live Online — 1 Session (3 Hours)">Live Online &mdash; 1 Session (3 Hours)</option>
+              <option value="Live Online — 2 Sessions (2 x 3 Hours)">Live Online &mdash; 2 Sessions (2 &times; 3 Hours)</option>
+              <option value="Private Corporate Team Training (On-Request)">Private Corporate Team Training (On-Request)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="syllabus">Target Industry Audience &amp; Key Learning Outcomes *</label>
+          <textarea id="syllabus" placeholder="Describe who should attend (e.g., supply chain analysts, energy planners) and 3 practical skills they will build using your tool..." required></textarea>
+          <div class="hint">Tip: Workshops using Google Colab notebooks with real-world sample datasets convert best with industry teams.</div>
+        </div>
+
+        <div class="actions">
+          <button type="submit" class="btn btn-primary">Submit Workshop Proposal via Email</button>
+          <button type="button" class="btn" onclick="copyProposal()">Copy Proposal Text</button>
+        </div>
+      </form>
+    </div>
+  </main>
+
+  <footer>
+    Global Institute for Optimization &bull; <a href="https://optimization-institute.com">optimization-institute.com</a>
+  </footer>
+
+  <script>
+    function buildSummary() {
+      const name = document.getElementById('authorName').value.trim();
+      const email = document.getElementById('authorEmail').value.trim();
+      const repo = document.getElementById('repoUrl').value.trim();
+      const gioId = document.getElementById('gioId').value.trim() || 'Pending Verification';
+      const title = document.getElementById('workshopTitle').value.trim();
+      const dates = document.getElementById('preferredDates').value.trim();
+      const format = document.getElementById('format').value;
+      const syllabus = document.getElementById('syllabus').value.trim();
+
+      return `GIO AUTHOR WORKSHOP PROPOSAL
+----------------------------------------
+Instructor: ${name}
+Email: ${email}
+Verified Repo: ${repo}
+GIO Portal ID: ${gioId}
+Workshop Title: ${title}
+Format: ${format}
+Preferred Dates: ${dates}
+
+Target Audience & Outcomes:
+${syllabus}
+----------------------------------------`;
+    }
+
+    document.getElementById('workshopForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const title = document.getElementById('workshopTitle').value.trim();
+      const subject = encodeURIComponent(`GIO Workshop Instructor Sign-Up: ${title}`);
+      const body = encodeURIComponent(buildSummary());
+      window.location.href = `mailto:optimization-institute@https://gmail.com{subject}&body=${body}`;
+    });
+
+    function copyProposal() {
+      const summary = buildSummary();
+      navigator.clipboard.writeText(summary);
+      alert('Workshop proposal copied! You can paste and email it to optimization-institute@gmail.com.');
+    }
+  </script>
+</body>
+</html>
