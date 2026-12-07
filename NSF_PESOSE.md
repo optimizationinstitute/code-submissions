@@ -3,7 +3,7 @@
 **Solicitation:** NSF 26-506 — Pathways to Enable Secure Open-Source Ecosystems (PESOSE)  
 **Track:** Track 1 — Scope & Plan ($300,000 / 12 Months)  
 **Proposing Organization:** Global Institute for Optimization (GIO)  
-**Repository:** [https://github.com](https://github.com)  
+**Repository:** [code-submissions](https://github.com/optimizationinstitute/code-submissions)  
 **Website:** [https://optimization-institute.com](https://optimization-institute.com)  
 
 ---
