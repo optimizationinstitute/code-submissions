@@ -1,0 +1,15 @@
+[
+  {
+    "id": "GIO-2026-001",
+    "title": "GIO Verification & Reproducibility Pipeline (gio-verify)",
+    "authors": ["Global Institute for Optimization"],
+    "track": "Standalone Code",
+    "domain": "Software Infrastructure",
+    "license": "AGPL-3.0",
+    "github_url": "https://github.com",
+    "zenodo_doi": "10.5281/zenodo.0000000",
+    "paper_url": "",
+    "verified_date": "2026-12-07",
+    "abstract": "Automated open-source CLI and GitHub Actions verification suite auditing optimization repositories for OSI license compliance, Zenodo archival DOIs, dependency transparency, and reproducible benchmark execution."
+  }
+]
