@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it using these metadata."
+title: "Your Optimization Library or Tool Name"
+authors:
+  - family-names: "Your Last Name"
+    given-names: "Your First Name"
+version: 1.0.0
+doi: 10.5281/zenodo.XXXXXXX
+date-released: 2026-12-07
