@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite both the software and the accompanying article."
+title: "Your Repository or Algorithm Name"
+authors:
+  - family-names: "Your Last Name"
+    given-names: "Your First Name"
+version: 1.0.0
+doi: 10.5281/zenodo.XXXXXXX
+date-released: 2026-12-01
+preferred-citation:
+  type: article
+  authors:
+    - family-names: "Your Last Name"
+      given-names: "Your First Name"
+  title: "Your Paper Title"
+  journal: "Journal of Global Institute for Optimization"
+  year: 2026
