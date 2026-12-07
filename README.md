@@ -1,18 +1,19 @@
 # GIO Code Verification & Reproducibility Hub (`gio-verify`)
 
 [![License: AGPL v3](https://shields.io)](https://gnu.org)
+[![GIO Verified Portal](https://shields.io)](https://github.io)
 
-Welcome to the official open-source verification software and reproducibility hub for the **Journal of Global Institute for Optimization**, published by the [Global Institute for Optimization (GIO)](https://www.optimization-institute.com/).
+Welcome to the official open-source verification software and reproducibility hub for the **[Global Institute for Optimization (GIO)](https://www.optimization-institute.com/)** and the *Journal of Global Institute for Optimization*.
 
-This repository houses **`gio-verify` (`gio_verify.py`)**—an open-source Python CLI and GitHub Actions verification pipeline—alongside the submission standards used to audit, benchmark, and link authors' GitHub repositories to peer-reviewed optimization research.
+This repository houses **`gio-verify` (`gio_verify.py`)**—an open-source Python CLI and GitHub Actions verification pipeline—alongside the submission standards and **[Verified Optimization Portal](./portal/)** used to audit, benchmark, and link authors' GitHub repositories to peer-reviewed research and industry practitioner workshops.
 
-> **For NSF Reviewers & Ecosystem Partners:** See [`ECOSYSTEM_OVERVIEW.md`](./ECOSYSTEM_OVERVIEW.md) for our open-source infrastructure architecture, software supply-chain security roadmap, and long-term sustainability model.
+> **For NSF Reviewers & Ecosystem Partners:** See [`ECOSYSTEM_OVERVIEW.md`](./ECOSYSTEM_OVERVIEW.md) and [`NSF_PESOSE.md`](./NSF_PESOSE.md) for our open-source infrastructure architecture, software supply-chain security roadmap, and long-term sustainability model.
 
 ---
 
 ## Quick Start: Run `gio-verify` Locally
 
-Authors and reviewers can run the verification CLI on any local repository before submitting a manuscript:
+Authors and reviewers can run the verification CLI on any local repository before submitting:
 
 ```bash
 # Clone the GIO verification tool
@@ -27,9 +28,18 @@ If your repository includes a benchmark script at `benchmarks/run_benchmark.py` 
 
 ---
 
+## Submission Tracks: Choose Your Path
+
+GIO supports two verification tracks—you do **not** need to submit an academic paper to get your optimization software verified and listed in our portal:
+
+* **Track A — Paper + Code Submission:** Submit a peer-reviewed manuscript alongside your GitHub repository and Zenodo DOI.
+* **Track B — Standalone Code Submission (No Paper Required):** Submit an open-source optimization library, solver, or benchmark tool directly for verification, listing in the [GIO Verified Portal](./portal/), and optional paid workshop co-teaching via [`portal/teach.html`](./portal/teach.html).
+
+---
+
 ## Author Submission Workflow Overview
 
-To promote reproducible science and open-source adoption, GIO links published articles directly to authors' external GitHub repositories. **You retain full ownership, control, and maintenance of your codebase**—the Institute does not fork, copy, or host your repository.
+To promote reproducible science and open-source adoption, GIO links published entries directly to authors' external GitHub repositories. **You retain full ownership, control, and maintenance of your codebase**—the Institute does not fork, copy, or host your repository.
 
 1. **Prepare** your public GitHub repository with an open-source license, documentation, and dependency manifest.
 2. **Archive** a permanent, citable snapshot of your release via Zenodo.
@@ -40,10 +50,10 @@ To promote reproducible science and open-source adoption, GIO links published ar
 
 ## Step 1: Prepare Your Public GitHub Repository
 
-Before submitting your manuscript, verify that your repository is set to **Public** and includes:
+Before submitting, verify that your repository is set to **Public** and includes:
 
 * **An Open-Source License (`LICENSE`):** Include an Open Source Initiative (OSI)-approved license file (such as MIT, Apache 2.0, BSD-3-Clause, or GNU AGPL-3.0) in the root directory.
-* **Clear Documentation (`README.md`):** Provide installation instructions, software dependencies, and exact command-line or script steps to reproduce the tables, figures, or benchmarks in your paper.
+* **Clear Documentation (`README.md`):** Provide installation instructions, software dependencies, and exact command-line or script steps to reproduce the tables, figures, or benchmarks in your work.
 * **Reproducible Data or Generators:** Include lightweight sample datasets or synthetic problem generators so reviewers and readers can run your code without needing proprietary or restricted data.
 * **Pinned Dependencies:** Include a `requirements.txt`, `environment.yml`, `pyproject.toml`, or `Dockerfile` so others can recreate your computational environment reliably.
 
@@ -51,7 +61,7 @@ Before submitting your manuscript, verify that your repository is set to **Publi
 
 ## Step 2: Archive a Permanent Snapshot via Zenodo
 
-Because live GitHub repositories evolve over time, you must create a frozen, citable archive of the exact code version evaluated in your paper:
+Because live GitHub repositories evolve over time, create a frozen, citable archive of the exact code version evaluated:
 
 1. Log in to [Zenodo](https://zenodo.org/) using your GitHub account.
 2. Open your Zenodo account settings, go to **GitHub**, and toggle your repository switch to **ON**.
@@ -60,23 +70,14 @@ Because live GitHub repositories evolve over time, you must create a frozen, cit
 
 ---
 
-## Submission Tracks: Choose Your Path
-
-GIO supports two verification tracks—you do **not** need to submit an academic paper to get your optimization software verified and listed in our portal:
-
-* **Track A — Paper + Code Submission:** Submit a peer-reviewed manuscript alongside your GitHub repository and Zenodo DOI.
-* **Track B — Standalone Code Submission (No Paper Required):** Submit an open-source optimization library, solver, or benchmark tool directly for verification and listing in the [GIO Verified Portal](./portal/).
-
----
-
 ## Step 3: Add a `CITATION.cff` File
 
 Create a file named **`CITATION.cff`** (all uppercase) in the root directory of your GitHub repository so GitHub enables its built-in *"Cite this repository"* button and `gio-verify` can validate your metadata.
 
-Download the starter template that matches your submission track and **rename it to `CITATION.cff`** in your repository root:
+Choose the template that matches your submission track and **save it as `CITATION.cff`** in your repository root:
 
 ### Option A: Track A — Paper + Code (`citationA.cff`)
-Use [`citationA.cff`](./citationA.cff) if your repository accompanies a manuscript submitted to the *Journal of Global Institute for Optimization*:
+Use this template if your repository accompanies a manuscript submitted to the *Journal of Global Institute for Optimization*:
 
 ```yaml
 cff-version: 1.2.0
@@ -99,7 +100,7 @@ preferred-citation:
 ```
 
 ### Option B: Track B — Standalone Code Only (`citationB.cff`)
-Use [`citationB.cff`](./citationB.cff) if you are submitting standalone optimization software without an accompanying journal manuscript:
+Use [`CITATION-standalone.cff`](./CITATION-standalone.cff) if you are submitting standalone optimization software without an accompanying journal manuscript:
 
 ```yaml
 cff-version: 1.2.0
@@ -125,7 +126,7 @@ Email your submission details to `optimization-institute@gmail.com` (or open a v
 * **Manuscript File:** *(Track A only)*
 
 ### Editorial Verification & README Badge
-Our editorial and technical review team runs the `gio-verify` pipeline against your repository to confirm license compliance, metadata integrity, and reproducible benchmark execution. Verified repositories are added to the **[GIO Verified Optimization Portal](./portal/)** and receive this Markdown badge to display at the top of their GitHub `README.md`:
+Our review team runs the `gio-verify` pipeline against your repository to confirm license compliance, metadata integrity, and reproducible benchmark execution. Verified repositories are listed in the **[GIO Verified Optimization Portal](./portal/)** and receive this Markdown badge to display at the top of their GitHub `README.md`:
 
 ```markdown
 [![GIO Code Verified](https://shields.io)](https://github.io)
@@ -137,8 +138,10 @@ Our editorial and technical review team runs the `gio-verify` pipeline against y
 
 * `gio_verify.py` — Open-source CLI for automated repository, license, citation, dependency, and benchmark verification.
 * `.github/workflows/gio-verify.yml` — Automated GitHub Actions workflow for continuous reproducibility checking.
+* `portal/` — Searchable [GIO Verified Optimization Portal](./portal/) (`index.html`, `registry.json`, and instructor sign-up form `teach.html`).
 * `ECOSYSTEM_OVERVIEW.md` — Technical overview of GIO's open-source ecosystem architecture, security roadmap, and sustainability model.
-* `CITATION.cff` — Starter citation metadata template for submitting authors.
+* `NSF_PESOSE.md` — NSF PESOSE Track 1 proposal architecture, customer discovery plan, and budget framework.
+* `CITATION.cff` & `CITATION-standalone.cff` — Citation metadata files and author starter templates.
 * `requirements.txt` — Python environment dependencies.
 * `LICENSE` — GNU Affero General Public License v3.0 (AGPL-3.0).
 
