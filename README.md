@@ -1,17 +1,40 @@
-# Code & Repository Submission Guidelines for Authors
+# GIO Code Verification & Reproducibility Hub (`gio-verify`)
 
-Welcome to the official code and reproducibility hub for the **Journal of Global Institute for Optimization** (published by the [Global Institute for Optimization](https://www.optimization-institute.com/)).
+[![License: AGPL v3](https://shields.io)](https://gnu.org)
 
-To promote reproducible science and open-source adoption, we link published articles directly to authors' external GitHub repositories. **You retain full ownership, control, and maintenance of your codebase**—the Institute does not fork, copy, or host your repository.
+Welcome to the official open-source verification software and reproducibility hub for the **Journal of Global Institute for Optimization**, published by the [Global Institute for Optimization (GIO)](https://www.optimization-institute.com/).
+
+This repository houses **`gio-verify` (`gio_verify.py`)**—an open-source Python CLI and GitHub Actions verification pipeline—alongside the submission standards used to audit, benchmark, and link authors' GitHub repositories to peer-reviewed optimization research.
+
+> **For NSF Reviewers & Ecosystem Partners:** See [`ECOSYSTEM_OVERVIEW.md`](./ECOSYSTEM_OVERVIEW.md) for our open-source infrastructure architecture, software supply-chain security roadmap, and long-term sustainability model.
 
 ---
 
-## Submission Workflow Overview
+## Quick Start: Run `gio-verify` Locally
 
-1. **Prepare** your public GitHub repository with an open-source license, documentation, and sample data.
+Authors and reviewers can run the verification CLI on any local repository before submitting a manuscript:
+
+```bash
+# Clone the GIO verification tool
+git clone https://github.com
+cd codesubmissions
+
+# Run automated license, metadata, dependency, and benchmark checks
+python gio_verify.py --repo /path/to/your-optimization-repo --output gio-verification-report.json
+```
+
+If your repository includes a benchmark script at `benchmarks/run_benchmark.py` (or you pass `--benchmark-cmd "python your_script.py"`), `gio_verify.py` executes it automatically and records the result in `gio-verification-report.json`.
+
+---
+
+## Author Submission Workflow Overview
+
+To promote reproducible science and open-source adoption, GIO links published articles directly to authors' external GitHub repositories. **You retain full ownership, control, and maintenance of your codebase**—the Institute does not fork, copy, or host your repository.
+
+1. **Prepare** your public GitHub repository with an open-source license, documentation, and dependency manifest.
 2. **Archive** a permanent, citable snapshot of your release via Zenodo.
 3. **Add** a `CITATION.cff` file to your repository root.
-4. **Submit** both your live GitHub URL and Zenodo DOI with your manuscript.
+4. **Verify & Submit** using `gio-verify` along with your live GitHub URL and Zenodo DOI.
 
 ---
 
@@ -39,7 +62,7 @@ Because live GitHub repositories evolve over time, you must create a frozen, cit
 
 ## Step 3: Add a `CITATION.cff` File
 
-Create a `CITATION.cff` file in the root directory of your GitHub repository so readers and automated tools can cite both your software and your journal article. Copy and customize the template below:
+Create a `CITATION.cff` file in the root directory of your GitHub repository so readers and automated tools can cite both your software and your journal article. Copy and customize the template below (or download [`CITATION.cff`](./CITATION.cff) from this repository):
 
 ```yaml
 cff-version: 1.2.0
@@ -71,13 +94,23 @@ When emailing your manuscript to `optimization-institute@gmail.com` or submittin
 * **Archived Release DOI:** Your Zenodo DOI (`https://doi.org/10.5281/zenodo.XXXXXXX`)
 
 ### Editorial Verification & README Badge
-Upon manuscript acceptance, our editorial team will clone your repository, run your reproduction steps to verify that the code executes as documented, and display a **Code Verified** badge on your published article page. We will also provide a Markdown badge you can paste into your GitHub `README.md` linking directly back to your published paper.
+Upon manuscript acceptance, our editorial team runs the `gio-verify` pipeline against your repository to confirm license compliance, metadata integrity, and reproducible benchmark execution. Verified submissions receive a **Code Verified** badge on their published article page and a Markdown badge to display in their GitHub `README.md`.
 
 ---
 
-## Questions & Support
+## Repository Structure
 
-For questions about repository formatting, licensing, or reproducibility checks, contact the editorial office at `optimization-institute@gmail.com` or visit [optimization-institute.com](https://www.optimization-institute.com/).
+* `gio_verify.py` — Open-source CLI for automated repository, license, citation, dependency, and benchmark verification.
+* `.github/workflows/gio-verify.yml` — Automated GitHub Actions workflow for continuous reproducibility checking.
+* `ECOSYSTEM_OVERVIEW.md` — Technical overview of GIO's open-source ecosystem architecture, security roadmap, and sustainability model.
+* `CITATION.cff` — Starter citation metadata template for submitting authors.
+* `requirements.txt` — Python environment dependencies.
+* `LICENSE` — GNU Affero General Public License v3.0 (AGPL-3.0).
 
-AGPL3
+---
 
+## License & Contact
+
+This verification software and documentation are licensed under the **GNU Affero General Public License v3.0 (AGPL-3.0)** — see the [`LICENSE`](./LICENSE) file for details.
+
+For questions about repository formatting, licensing, or reproducibility checks, contact `optimization-institute@gmail.com` or visit [optimization-institute.com](https://www.optimization-institute.com/).
