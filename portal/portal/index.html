@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GIO Verified Optimization Portal | Global Institute for Optimization</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --primary: #1e40af;
+      --green: #15803d;
+      --green-bg: #dcfce7;
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      margin: 0;
+      padding: 0;
+      line-height: 1.5;
+    }
+    header {
+      background: #0f172a;
+      color: #ffffff;
+      padding: 2rem 1.5rem;
+      border-bottom: 4px solid #2563eb;
+    }
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+    header h1 {
+      margin: 0 0 0.4rem 0;
+      font-size: 1.75rem;
+    }
+    header p {
+      margin: 0;
+      color: #cbd5e1;
+      font-size: 0.98rem;
+    }
+    .controls {
+      display: flex;
+      gap: 0.75rem;
+      margin: 1.5rem 0;
+      flex-wrap: wrap;
+    }
+    input, select {
+      padding: 0.65rem 0.9rem;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-size: 0.95rem;
+      background: #fff;
+    }
+    input { flex: 1; min-width: 240px; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.25rem 1.5rem;
+      margin-bottom: 1rem;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.04);
+    }
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .gio-id {
+      font-family: monospace;
+      font-size: 0.85rem;
+      color: var(--primary);
+      font-weight: 600;
+    }
+    .badge-verified {
+      background: var(--green-bg);
+      color: var(--green);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+      border: 1px solid #86efac;
+    }
+    .card h2 {
+      margin: 0.35rem 0;
+      font-size: 1.2rem;
+    }
+    .meta {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-bottom: 0.65rem;
+    }
+    .abstract {
+      font-size: 0.93rem;
+      color: #334155;
+      margin-bottom: 1rem;
+    }
+    .actions {
+      display: flex;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+    }
+    .btn {
+      display: inline-block;
+      padding: 0.4rem 0.75rem;
+      font-size: 0.84rem;
+      font-weight: 600;
+      border-radius: 5px;
+      text-decoration: none;
+      border: 1px solid var(--border);
+      color: var(--text);
+      background: #f1f5f9;
+      cursor: pointer;
+    }
+    .btn:hover { background: #e2e8f0; }
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    .btn-primary:hover { background: #1d4ed8; }
+    footer {
+      text-align: center;
+      padding: 2rem 1rem;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <h1>GIO Verified Optimization Portal</h1>
+      <p>Open-access index of reproducible optimization software, benchmarks, and peer-reviewed research verified by the Global Institute for Optimization.</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="controls">
+      <input type="text" id="searchInput" placeholder="Search by title, author, keyword, or GIO ID..." />
+      <select id="domainFilter">
+        <option value="">All Domains</option>
+      </select>
+      <a class="btn btn-primary" href="https://github.com">Submit Code / Paper</a>
+    </div>
+
+    <div id="catalog">Loading verified entries...</div>
+  </main>
+
+  <footer>
+    Global Institute for Optimization &bull; <a href="https://optimization-institute.com">optimization-institute.com</a> &bull; Verified via <code>gio-verify</code>
+  </footer>
+
+  <script>
+    let entries = [];
+
+    async function loadRegistry() {
+      try {
+        const res = await fetch('./registry.json');
+        entries = await res.json();
+        populateDomains();
+        render(entries);
+      } catch (err) {
+        document.getElementById('catalog').innerHTML = '<p>Unable to load registry.json.</p>';
+      }
+    }
+
+    function populateDomains() {
+      const select = document.getElementById('domainFilter');
+      const domains = [...new Set(entries.map(e => e.domain).filter(Boolean))];
+      domains.forEach(d => {
+        const opt = document.createElement('option');
+        opt.value = d;
+        opt.textContent = d;
+        select.appendChild(opt);
+      });
+    }
+
+    function copyBibtex(id) {
+      const item = entries.find(e => e.id === id);
+      if (!item) return;
+      const bib = `@misc{${item.id.replace(/-/g, '_')},
+  title = {${item.title}},
+  author = {${item.authors.join(' and ')}},
+  year = {${item.verified_date.slice(0, 4)}},
+  doi = {${item.zenodo_doi}},
+  url = {${item.github_url}}
+}`;
+      navigator.clipboard.writeText(bib);
+      alert('BibTeX citation copied to clipboard for ' + item.id);
+    }
+
+    function render(list) {
+      const container = document.getElementById('catalog');
+      if (!list.length) {
+        container.innerHTML = '<p>No matching verified repositories found.</p>';
+        return;
+      }
+      container.innerHTML = list.map(item => `
+        <div class="card">
+          <div class="card-header">
+            <span class="gio-id">${item.id} &bull; ${item.track} &bull; ${item.domain}</span>
+            <span class="badge-verified">&#10003; GIO Code Verified (${item.license})</span>
+          </div>
+          <h2>${item.title}</h2>
+          <div class="meta">Authors: ${item.authors.join(', ')} &bull; Verified: ${item.verified_date}</div>
+          <div class="abstract">${item.abstract}</div>
+          <div class="actions">
+            <a class="btn btn-primary" href="${item.github_url}" target="_blank">GitHub Code</a>
+            ${item.zenodo_doi ? `<a class="btn" href="https://doi.org{item.zenodo_doi}" target="_blank">Zenodo DOI: ${item.zenodo_doi}</a>` : ''}
+            ${item.paper_url ? `<a class="btn" href="${item.paper_url}" target="_blank">Read Paper</a>` : ''}
+            <button class="btn" onclick="copyBibtex('${item.id}')">Copy BibTeX</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function filterEntries() {
+      const q = document.getElementById('searchInput').value.toLowerCase();
+      const domain = document.getElementById('domainFilter').value;
+      const filtered = entries.filter(item => {
+        const matchesDomain = !domain || item.domain === domain;
+        const text = `${item.id} ${item.title} ${item.authors.join(' ')} ${item.abstract} ${item.domain}`.toLowerCase();
+        return matchesDomain && text.includes(q);
+      });
+      render(filtered);
+    }
+
+    document.getElementById('searchInput').addEventListener('input', filterEntries);
+    document.getElementById('domainFilter').addEventListener('change', filterEntries);
+    loadRegistry();
+  </script>
+</body>
+</html>
