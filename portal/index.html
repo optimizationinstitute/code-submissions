@@ -14,6 +14,8 @@
       --primary: #1e40af;
       --green: #15803d;
       --green-bg: #dcfce7;
+      --amber-bg: #eff6ff;
+      --amber-border: #bfdbfe;
     }
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
@@ -43,10 +45,27 @@
       color: #cbd5e1;
       font-size: 0.98rem;
     }
+    .training-banner {
+      background: var(--amber-bg);
+      border: 1px solid var(--amber-border);
+      border-radius: 8px;
+      padding: 1rem 1.25rem;
+      margin-top: 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .training-banner p {
+      margin: 0;
+      font-size: 0.92rem;
+      color: #1e3a8a;
+    }
     .controls {
       display: flex;
       gap: 0.75rem;
-      margin: 1.5rem 0;
+      margin: 1.25rem 0 1.5rem 0;
       flex-wrap: wrap;
     }
     input, select {
@@ -125,6 +144,12 @@
       border-color: var(--primary);
     }
     .btn-primary:hover { background: #1d4ed8; }
+    .btn-training {
+      background: #ecfdf5;
+      color: #065f46;
+      border-color: #6ee7b7;
+    }
+    .btn-training:hover { background: #d1fae5; }
     footer {
       text-align: center;
       padding: 2rem 1rem;
@@ -137,11 +162,16 @@
   <header>
     <div class="container">
       <h1>GIO Verified Optimization Portal</h1>
-      <p>Open-access index of reproducible optimization software, benchmarks, and peer-reviewed research verified by the Global Institute for Optimization.</p>
+      <p>Curated certification and benchmarking portal for verified open-source optimization software, reproducible datasets, and peer-reviewed research.</p>
     </div>
   </header>
 
   <main class="container">
+    <div class="training-banner">
+      <p><strong>Deploying open-source optimization in production?</strong> Book a hands-on practitioner workshop or custom team training around any verified tool below.</p>
+      <a class="btn btn-training" href="mailto:optimization-institute@https://gmail.com">Request Team Training</a>
+    </div>
+
     <div class="controls">
       <input type="text" id="searchInput" placeholder="Search by title, author, keyword, or GIO ID..." />
       <select id="domainFilter">
@@ -202,7 +232,9 @@
         container.innerHTML = '<p>No matching verified repositories found.</p>';
         return;
       }
-      container.innerHTML = list.map(item => `
+      container.innerHTML = list.map(item => {
+        const trainingSubject = encodeURIComponent(`Training Inquiry: ${item.id} - ${item.title}`);
+        return `
         <div class="card">
           <div class="card-header">
             <span class="gio-id">${item.id} &bull; ${item.track} &bull; ${item.domain}</span>
@@ -216,9 +248,10 @@
             ${item.zenodo_doi ? `<a class="btn" href="https://doi.org{item.zenodo_doi}" target="_blank">Zenodo DOI: ${item.zenodo_doi}</a>` : ''}
             ${item.paper_url ? `<a class="btn" href="${item.paper_url}" target="_blank">Read Paper</a>` : ''}
             <button class="btn" onclick="copyBibtex('${item.id}')">Copy BibTeX</button>
+            <a class="btn btn-training" href="mailto:optimization-institute@https://gmail.com{trainingSubject}">Request Training</a>
           </div>
         </div>
-      `).join('');
+      `}).join('');
     }
 
     function filterEntries() {
