@@ -1,5 +1,3 @@
-# code-submissions
-
 # Code & Repository Submission Guidelines for Authors
 
 Welcome to the official code and reproducibility hub for the **Journal of Global Institute for Optimization** (published by the [Global Institute for Optimization](https://www.optimization-institute.com/)).
@@ -80,3 +78,6 @@ Upon manuscript acceptance, our editorial team will clone your repository, run y
 ## Questions & Support
 
 For questions about repository formatting, licensing, or reproducibility checks, contact the editorial office at `optimization-institute@gmail.com` or visit [optimization-institute.com](https://www.optimization-institute.com/).
+
+AGPL3
+
