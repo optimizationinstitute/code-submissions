@@ -60,9 +60,23 @@ Because live GitHub repositories evolve over time, you must create a frozen, cit
 
 ---
 
+## Submission Tracks: Choose Your Path
+
+GIO supports two verification tracks—you do **not** need to submit an academic paper to get your optimization software verified and listed in our portal:
+
+* **Track A — Paper + Code Submission:** Submit a peer-reviewed manuscript alongside your GitHub repository and Zenodo DOI.
+* **Track B — Standalone Code Submission (No Paper Required):** Submit an open-source optimization library, solver, or benchmark tool directly for verification and listing in the [GIO Verified Portal](./portal/).
+
+---
+
 ## Step 3: Add a `CITATION.cff` File
 
-Create a `CITATION.cff` file in the root directory of your GitHub repository so readers and automated tools can cite both your software and your journal article. Copy and customize the template below (or download [`CITATION.cff`](./CITATION.cff) from this repository):
+Create a file named **`CITATION.cff`** (all uppercase) in the root directory of your GitHub repository so GitHub enables its built-in *"Cite this repository"* button and `gio-verify` can validate your metadata.
+
+Download the starter template that matches your submission track and **rename it to `CITATION.cff`** in your repository root:
+
+### Option A: Track A — Paper + Code (`citationA.cff`)
+Use [`citationA.cff`](./citationA.cff) if your repository accompanies a manuscript submitted to the *Journal of Global Institute for Optimization*:
 
 ```yaml
 cff-version: 1.2.0
@@ -73,7 +87,7 @@ authors:
     given-names: "Your First Name"
 version: 1.0.0
 doi: 10.5281/zenodo.XXXXXXX
-date-released: 2026-12-01
+date-released: 2026-12-07
 preferred-citation:
   type: article
   authors:
@@ -84,17 +98,38 @@ preferred-citation:
   year: 2026
 ```
 
+### Option B: Track B — Standalone Code Only (`citationB.cff`)
+Use [`citationB.cff`](./citationB.cff) if you are submitting standalone optimization software without an accompanying journal manuscript:
+
+```yaml
+cff-version: 1.2.0
+message: "If you use this software, please cite it using these metadata."
+title: "Your Optimization Library or Tool Name"
+authors:
+  - family-names: "Your Last Name"
+    given-names: "Your First Name"
+version: 1.0.0
+doi: 10.5281/zenodo.XXXXXXX
+date-released: 2026-12-07
+```
+
 ---
 
 ## Step 4: Submit Your Links & Earn the "Code Verified" Badge
 
-When emailing your manuscript to `optimization-institute@gmail.com` or submitting through our online form, include:
+Email your submission details to `optimization-institute@gmail.com` (or open a verification request in this repository) with:
 
-* **Live Code Repository:** Your GitHub repository URL (`https://github.com/username/repo-name`)
-* **Archived Release DOI:** Your Zenodo DOI (`https://doi.org/10.5281/zenodo.XXXXXXX`)
+* **Submission Track:** Track A (Paper + Code) or Track B (Standalone Code Only)
+* **Live Code Repository:** Your GitHub repository URL (`https://github.com`)
+* **Archived Release DOI:** Your Zenodo DOI (`https://doi.org`)
+* **Manuscript File:** *(Track A only)*
 
 ### Editorial Verification & README Badge
-Upon manuscript acceptance, our editorial team runs the `gio-verify` pipeline against your repository to confirm license compliance, metadata integrity, and reproducible benchmark execution. Verified submissions receive a **Code Verified** badge on their published article page and a Markdown badge to display in their GitHub `README.md`.
+Our editorial and technical review team runs the `gio-verify` pipeline against your repository to confirm license compliance, metadata integrity, and reproducible benchmark execution. Verified repositories are added to the **[GIO Verified Optimization Portal](./portal/)** and receive this Markdown badge to display at the top of their GitHub `README.md`:
+
+```markdown
+[![GIO Code Verified](https://shields.io)](https://github.io)
+```
 
 ---
 
